@@ -25,9 +25,6 @@ function Navbar() {
         <div className="collapse navbar-collapse" id="menuPrincipal">
           <ul className="navbar-nav ms-auto gap-3">
             <li className="nav-item">
-              <a className="nav-link" href="#inicio">Inicio</a>
-            </li>
-            <li className="nav-item">
               <a className="nav-link" href="#sobre-mi">Sobre mí</a>
             </li>
             <li className="nav-item">
@@ -84,6 +81,18 @@ function Hero() {
   )
 }
 
+// terminar skills, y modificar nav, porque hay inicio y sobre mi para una unica seccion 
+
+function Skills() {
+  return(
+    <section id='habilidades' className='py-5'>
+      <div className='container'>
+        <h2 className='fw-bold mb-4'>Mis habilidades</h2>
+
+      </div>
+    </section>
+  )
+}
 
 
 function App() {
