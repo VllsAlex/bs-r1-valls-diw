@@ -120,6 +120,53 @@ function Skills() {
   )
 }
 
+function Projects() {
+  return (
+    <section id='proyectos' className='py-5 container'>
+      <h2 className='fw-bold mb-4'>Mis proyectos</h2>
+        <div className='row'>
+          {proyectos.map((proyecto) => (
+            <div key={proyecto.id} className='col-12 col-md-4'>
+              <div className='card h-100 d-flex justify-content-center align-items-center text-center p-4'>
+                <ul className='list-unstyled mb-0 w-100'>
+
+                  <li className='mb-2'> 
+                    <h3 className='h5 mb-0'>{proyecto.titulo}</h3>
+                  </li>
+
+                  <li className='mb-3'>
+                    <p className='text-muted mb-0'>{proyecto.descripcion}</p>
+                  </li>
+
+                  <li className='mb-3'>
+                    <div className='d-flex flex-wrap justify-content-center gap2'>
+                      {proyecto.tecnologias.map((tech) => 
+                      <span key={tech}
+                      className='badge rounded-pill px-3 py-2 mx-1 my-1'
+                      style={{backgroundColor: '#14b8a6', color: '#fff'}}
+                      >
+                        {tech}
+                      </span>
+                      )}
+                    </div>
+                  </li>
+
+                  <li>
+                    <small className='text-secondary fw-semibold'>
+                      {proyecto.anio}
+                    </small>
+                  </li>
+
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+
+    </section>
+  )
+}
+
 
 function App() {
   return (
@@ -128,6 +175,7 @@ function App() {
     <main className="container">
     <Hero />
     <Skills />
+    <Projects />
     </main>
     </>
   )
