@@ -127,7 +127,7 @@ function Projects() {
         <div className='row'>
           {proyectos.map((proyecto) => (
             <div key={proyecto.id} className='col-12 col-md-4'>
-              <div className='card h-100 d-flex justify-content-center align-items-center text-center p-4'>
+              <div className='card h-100 d-flex justify-content-center align-items-center text-center p-4 shadow-sm'>
                 <ul className='list-unstyled mb-0 w-100'>
 
                   <li className='mb-2'> 
@@ -168,6 +168,53 @@ function Projects() {
 }
 
 
+function Contacto() {
+  return (
+    <section id="contacto" className="container py-5">
+      <h2 className="fw-bold mb-4">Contacto</h2>
+
+      <div className="row g-3 justify-content-start">
+        <div className="col-12 col-md-6">
+          <div className="border rounded-3 shadow-sm p-3 d-flex align-items-center justify-content-between gap-3 h-100">
+            <span className="fw-semibold text-secondary">Correo</span>
+            <a
+              href={`mailto:${contacto.correo}`}
+              className="text-decoration-none fw-medium text-break"
+            >
+              {contacto.correo}
+            </a>
+          </div>
+        </div>
+
+        <div className="col-12 col-md-6">
+          <div className="border rounded-3 shadow-sm p-3 d-flex align-items-center justify-content-between gap-3 h-100">
+            <span className="fw-semibold text-secondary">GitHub</span>
+            <a
+              href={contacto.github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-decoration-none fw-medium text-break"
+            >
+              {contacto.github}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+function Footer() {
+  return (
+    <footer className="border-top py-4 mt-5">
+      <div className="container d-flex flex-column flex-md-row justify-content-center align-items-center gap-2 text-secondary small">
+        <p className="mb-0">© {new Date().getFullYear()} Alejandro Valls</p>
+      </div>
+    </footer>
+  );
+}
+
 function App() {
   return (
     <>
@@ -176,7 +223,9 @@ function App() {
     <Hero />
     <Skills />
     <Projects />
+    <Contacto />
     </main>
+    <Footer />
     </>
   )
 }

@@ -31,6 +31,6 @@ export const proyectos = [
 ]
 
 export const contacto = {
-    correo: 'vllsalex@gmail.com',
+    correo: 'alejandrovalls@gmail.com',
     github: 'https://github.com/VllsAlex'
 }
