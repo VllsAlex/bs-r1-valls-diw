@@ -47,7 +47,7 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="inicio" className="py-5 bg-body-tertiary">
+    <section id="sobre-mi" className="py-5 bg-body-tertiary">
       <div className="container">
         <div className="row align-items-center">
 
@@ -80,15 +80,41 @@ function Hero() {
     </section>
   )
 }
-
-// terminar skills, y modificar nav, porque hay inicio y sobre mi para una unica seccion 
+ 
 
 function Skills() {
-  return(
-    <section id='habilidades' className='py-5'>
-      <div className='container'>
-        <h2 className='fw-bold mb-4'>Mis habilidades</h2>
+  return (
+    <section id="habilidades" className="py-5">
+      <div className="container">
+        <h2 className="fw-bold mb-4">Mis habilidades</h2>
 
+        <div className="row">
+          {habilidades.map((habilidad) => (
+            <div className="col-12 col-md-6 mb-4" key={habilidad.nombre}>
+              <div className="d-flex justify-content-between mb-2">
+                <span>{habilidad.nombre}</span>
+                  <div className='d-flex gap-4'>
+                    <span>{habilidad.nivel}%</span>
+                    <span>{habilidad.etiqueta}</span>
+                  </div>
+              </div>
+
+              <div
+                className="progress"
+                role="progressbar"
+                aria-label={habilidad.nombre}
+                aria-valuenow={habilidad.nivel}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  className="progress-bar"
+                  style={{ width: `${habilidad.nivel}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -101,6 +127,7 @@ function App() {
     <Navbar />
     <main className="container">
     <Hero />
+    <Skills />
     </main>
     </>
   )
