@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Memòria del projecte — Portfolio personal</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    font-size: 10.2pt;
+    line-height: 1.5;
+    background: #fff;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 16mm 18mm;
+    position: relative;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-footer {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    bottom: 8mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-top: 2mm;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 8pt;
+  }
+  .cover {
+    padding: 0;
+    min-height: 297mm;
+    background: linear-gradient(135deg, #0f172a 0%, #0d6efd 62%, #14b8a6 100%);
+    color: #fff;
+  }
+  .cover-inner {
+    min-height: 297mm;
+    padding: 28mm 22mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-tag {
+    display: inline-block;
+    padding: 2mm 4mm;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 999px;
+    font-size: 8.5pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #e0f2fe;
+  }
+  .cover h1 {
+    margin: 8mm 0 4mm;
+    font-size: 34pt;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    max-width: 150mm;
+  }
+  .cover .subtitle {
+    margin: 0;
+    font-size: 15pt;
+    line-height: 1.35;
+    color: #dbeafe;
+    max-width: 140mm;
+  }
+  .cover-meta {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(255,255,255,.35);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm 10mm;
+    font-size: 10pt;
+    color: #eff6ff;
+  }
+  .cover-meta strong { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #bfdbfe; margin-bottom: 1mm; }
+  .cover-note { font-size: 8.5pt; color: #dbeafe; }
+
+  .kicker {
+    margin: 0 0 2mm;
+    color: #0d9488;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0 0 4mm;
+    font-size: 20pt;
+    line-height: 1.15;
+    color: #0f172a;
+  }
+  h3 {
+    margin: 5mm 0 2mm;
+    font-size: 11.5pt;
+    color: #0f172a;
+  }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin-bottom: 1.5mm; }
+  .lead { font-size: 11pt; color: #374151; }
+  .callout {
+    margin: 4mm 0;
+    padding: 4mm 5mm;
+    background: #f0fdfa;
+    border-left: 1.2mm solid #14b8a6;
+    border-radius: 0 2mm 2mm 0;
+    color: #134e4a;
+  }
+  .note {
+    margin-top: 4mm;
+    padding: 3.5mm 4.5mm;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 2mm;
+    font-size: 9pt;
+    color: #475569;
+  }
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10mm;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+    padding: 2.2mm 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 10.5pt;
+  }
+  .toc li::before {
+    content: counter(toc) ".";
+    width: 7mm;
+    color: #0d9488;
+    font-weight: 700;
+  }
+  figure { margin: 3mm 0 5mm; text-align: center; }
+  figure img {
+    display: inline-block;
+    max-width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 2mm;
+    box-shadow: 0 1.5mm 5mm rgba(15, 23, 42, .09);
+  }
+  figure.dark img {
+    border-color: #1f2937;
+    box-shadow: 0 1.5mm 5mm rgba(15, 23, 42, .18);
+  }
+  figcaption {
+    margin-top: 2mm;
+    font-size: 8.3pt;
+    color: #6b7280;
+  }
+  .code-figure img { width: 100mm; }
+  .desktop-figure img { width: 170mm; }
+  .tablet-figure img { width: 92mm; }
+  .mobile-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 7mm;
+    margin-top: 4mm;
+  }
+  .mobile-grid figure { margin: 0; }
+  .mobile-grid img { width: 65mm; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0 5mm;
+    font-size: 9.2pt;
+  }
+  th, td {
+    padding: 2.2mm 2.5mm;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f0fdfa; color: #115e59; font-size: 8.8pt; }
+  code {
+    padding: .3mm 1mm;
+    background: #f1f5f9;
+    border-radius: 1mm;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 8.8pt;
+    color: #0f172a;
+  }
+  .small { font-size: 8.7pt; color: #6b7280; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+  .pill {
+    display: inline-block;
+    padding: .8mm 2.4mm;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-inner">
+    <div>
+      <span class="cover-tag">Projecte de Disseny d'Interfícies Web</span>
+      <h1>Memòria del projecte</h1>
+      <p class="subtitle">Portfolio personal amb React, Vite i Bootstrap</p>
+    </div>
+    <div>
+      <div class="cover-meta">
+        <div><strong>Autor</strong>Alejandro Valls</div>
+        <div><strong>Data</strong>Desembre de 2026</div>
+        <div><strong>Repositori</strong>bs-rc-alejandro</div>
+        <div><strong>Tecnologies</strong>React 19 · Vite 8 · Bootstrap 5</div>
+      </div>
+      <p class="cover-note">Document breu amb les evidències del procés de desenvolupament i el resultat final en mòbil, tauleta i escriptori.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <p class="kicker">Contingut</p>
+  <h2>Índex</h2>
+  <ol class="toc">
+    <li>Introducció i objectius</li>
+    <li>Procés de desenvolupament</li>
+    <li>Decisions tècniques</li>
+    <li>Resultat en mòbil, tauleta i escriptori</li>
+    <li>Accessibilitat i manteniment</li>
+    <li>Conclusions i millores</li>
+  </ol>
+
+  <p class="kicker">1. Introducció</p>
+  <h2>Introducció i objectius</h2>
+  <p class="lead">Este projecte consistix en un portfolio personal d'una sola pàgina construït amb React, Vite i Bootstrap 5. L'objectiu és presentar de manera clara el perfil, les habilitats, els projectes i les dades de contacte d'Alejandro Valls.</p>
+  <p>L'aplicació s'ha dissenyat amb un enfocament mobile-first i s'adapta a tres escenaris principals: mòbil, tauleta i escriptori. La interfície és senzilla, amb una navegació per ancores, targetes per als projectes i barres de progrés per a les habilitats.</p>
+
+  <div class="callout">
+    <strong>Objectius del projecte</strong>
+    <ul>
+      <li>Construir una interfície React clara i fàcil de mantindre.</li>
+      <li>Utilitzar Bootstrap per a la graella, els components i les utilitats responsives.</li>
+      <li>Separar les dades del contingut de la presentació.</li>
+      <li>Garantir una experiència accessible en mòbil, tauleta i escriptori.</li>
+    </ul>
+  </div>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>2 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">2. Procés de desenvolupament</p>
+  <h2>Procés de desenvolupament</h2>
+  <p>El projecte s'ha construït de manera iterativa. Primer es va inicialitzar el repositori amb Vite, React i Bootstrap; després es va crear el fitxer de dades i es van anar afegint els components un a un: navbar, hero, habilitats, projectes, contacte i footer. Cada pas s'ha registrat en un commit.</p>
+
+  <figure class="dark">
+    <img src="capturas/proces-terminal.png" alt="Eixida del terminal amb npm install i npm run dev">
+    <figcaption>Captura 1. Eixida real de la instal·lació de dependències i de l'arrancada de Vite. La segona instància s'ha iniciat en un port alternatiu per no interrompre el servidor de desenvolupament obert.</figcaption>
+  </figure>
+
+  <figure class="dark">
+    <img src="capturas/proces-git.png" alt="Historial de Git amb els commits del projecte">
+    <figcaption>Captura 2. Historial de Git. Els commits mostren l'evolució del portfolio des de la inicialització fins a les últimes seccions.</figcaption>
+  </figure>
+
+  <p>La història de Git servix com a documentació del procés: es pot comprovar com els components s'han desenvolupat de forma incremental i com s'han corregit xicotets detalls, com les opcions repetides del navbar.</p>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>3 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">2.1. Evidències del codi</p>
+  <h2>Evidències del codi</h2>
+  <p>Les captures següents mostren una part del codi font utilitzat durant el desenvolupament. La primera mostra la definició del component <code>Navbar</code> a <code>src/App.jsx</code>; la segona mostra les dades centralitzades de <code>src/data.js</code>.</p>
+
+  <figure class="dark code-figure">
+    <img src="capturas/proces-codi-app.png" alt="Captura del codi del component Navbar a App.jsx">
+    <figcaption>Captura 3. Component <code>Navbar</code> amb el menú desplegable de Bootstrap i els atributs d'accessibilitat.</figcaption>
+  </figure>
+
+  <figure class="dark code-figure">
+    <img src="capturas/proces-codi-data.png" alt="Captura del fitxer de dades data.js">
+    <figcaption>Captura 4. Fitxer <code>data.js</code> amb el perfil, les habilitats, els projectes i el contacte.</figcaption>
+  </figure>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>4 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">3. Decisions preses</p>
+  <h2>Decisions tècniques</h2>
+
+  <h3>React i Vite</h3>
+  <p>S'ha triat React 19 per construir la interfície a partir de components reutilitzables i Vite 8 per disposar d'un entorn de desenvolupament ràpid amb recàrrega en calent.</p>
+
+  <h3>Bootstrap 5</h3>
+  <p>Bootstrap s'ha importat des de <code>src/main.jsx</code> i s'ha utilitzat mitjançant classes d'utilitat: <code>container</code>, <code>row</code>, <code>col-*</code>, <code>navbar-expand-lg</code>, <code>card</code>, <code>progress</code> i <code>badge</code>. Això ha permés reduir els estils propis i mantindre un aspecte coherent.</p>
+
+  <h3>Estructura de components</h3>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Responsabilitat</th><th>Decisió destacada</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Navbar</code></td><td>Navegació per ancores</td><td>Capçalera sticky i menú col·lapsable en pantalles menudes.</td></tr>
+      <tr><td><code>Hero</code></td><td>Presentació i foto</td><td>Graella de 12 columnes que passa d'una a dues columnes a partir de <code>md</code>.</td></tr>
+      <tr><td><code>Skills</code></td><td>Habilitats i nivells</td><td>Barres de progrés amb valors ARIA.</td></tr>
+      <tr><td><code>Projects</code></td><td>Projectes personals</td><td>Targetes en una o tres columnes segons la pantalla.</td></tr>
+      <tr><td><code>Contacto</code></td><td>Correu i GitHub</td><td>Targetes senzilles amb enllaços accessibles.</td></tr>
+      <tr><td><code>Footer</code></td><td>Peu de pàgina</td><td>Any actual calculat dinàmicament.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Dades centralitzades</h3>
+  <p>El contingut s'ha concentrat a <code>src/data.js</code>. Els components reben les dades i només s'encarreguen de renderitzar-les, cosa que facilita actualitzar el portfolio sense tocar l'estructura JSX.</p>
+
+  <h3>Disseny responsive</h3>
+  <p>S'ha seguit un enfocament mobile-first. Els punts de ruptura principals són <code>md</code> (768 px) i <code>lg</code> (992 px): en mòbil tot es presenta en una columna, en tauleta es combinen columnes i en escriptori s'aprofita tota l'amplada.</p>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>5 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">4. Resultat final</p>
+  <h2>Resultat en escriptori</h2>
+  <p>En una finestra d'escriptori de 1440 × 900 px, el navbar es mostra desplegat, les habilitats ocupen dues columnes, els projectes es distribueixen en tres targetes i el contacte en dues targetes alineades.</p>
+
+  <figure class="desktop-figure">
+    <img src="capturas/escriptori.png" alt="Captura de la pàgina completa en escriptori">
+    <figcaption>Captura 5. Resultat complet en escriptori (viewport 1440 × 900 px, captura de pàgina completa).</figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>Observació:</strong> la pàgina mostra les cinc seccions en una sola vista vertical. La capçalera roman enganxada a la part superior gràcies a <code>sticky-top</code> i els enllaços permeten saltar directament a cada secció.
+  </div>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>6 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">4.1. Resultat final</p>
+  <h2>Resultat en tauleta</h2>
+  <p>Amb una amplada de 768 px, el menú de navegació es col·lapsa perquè el punt de ruptura <code>lg</code> encara no s'ha assolit. Les habilitats es mantenen en dues columnes i els projectes continuen en tres columnes gràcies al punt de ruptura <code>md</code>.</p>
+
+  <figure class="tablet-figure">
+    <img src="capturas/tauleta.png" alt="Captura de la pàgina completa en tauleta">
+    <figcaption>Captura 6. Resultat complet en tauleta (viewport 768 × 1024 px, captura de pàgina completa).</figcaption>
+  </figure>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>7 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">4.2. Resultat final</p>
+  <h2>Resultat en mòbil</h2>
+  <p>En mòbil (390 × 844 px) tot el contingut es disposa en una sola columna i el menú es transforma en un botó desplegable. La captura s'ha dividit en dos trams per a facilitar-ne la lectura.</p>
+
+  <div class="mobile-grid">
+    <figure>
+      <img src="capturas/mobil-part1.png" alt="Primera part de la captura en mòbil">
+      <figcaption>Part superior: navbar, hero, habilitats i inici de projectes.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/mobil-part2.png" alt="Segona part de la captura en mòbil">
+      <figcaption>Part inferior: projectes, contacte i footer.</figcaption>
+    </figure>
+  </div>
+  <p class="small">La captura completa es conserva a <code>docs/capturas/mobil.png</code>.</p>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>8 / 9</span></div>
+</section>
+
+<section class="page">
+  <p class="kicker">5. Accessibilitat i conclusions</p>
+  <h2>Accessibilitat i manteniment</h2>
+  <ul>
+    <li>Ús d'etiquetes semàntiques: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> i <code>footer</code>.</li>
+    <li>Atributs <code>aria-label</code> al menú i al botó desplegable, i <code>alt</code> a la fotografia de perfil.</li>
+    <li>Barres de progrés amb <code>role="progressbar"</code> i valors <code>aria-valuenow</code>, <code>aria-valuemin</code> i <code>aria-valuemax</code>.</li>
+    <li>Enllaços de contacte amb textos comprensibles i obertura segura de l'enllaç extern de GitHub.</li>
+    <li>Dades separades de la presentació per facilitar el manteniment del contingut.</li>
+  </ul>
+
+  <h2>Conclusions i millores</h2>
+  <p>El resultat és un portfolio funcional, responsive i fàcil d'actualitzar. React ha permés organitzar la interfície en components clars i Bootstrap ha simplificat la graella i els components interactius. Les captures confirmen que la pàgina s'adapta correctament als tres dispositius.</p>
+  <p>Com a millores futures es podrien separar els components en fitxers individuals, afegir enllaços reals als projectes, incorporar proves automatitzades i revisar alguns detalls del codi, com l'ús de <code>gap2</code> en compte de <code>gap-2</code> i l'anidament de contenidors en algunes seccions.</p>
+
+  <div class="callout">
+    <strong>Resum</strong>
+    <p style="margin:0">Projecte entregat amb README en valencià, captures del procés de desenvolupament i del resultat final, i esta memòria breu en PDF.</p>
+  </div>
+  <div class="page-footer"><span>Memòria del projecte · Portfolio personal</span><span>9 / 9</span></div>
+</section>
+
+</body>
+</html>
