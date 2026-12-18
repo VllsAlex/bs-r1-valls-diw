@@ -10,26 +10,27 @@ export const perfil = {
 }
 
 export const habilidades = [
-    { id: 'html', nombre: 'HTML', nivel: 5, etiqueta: 'Sólido' },
-
+    { id: 'html', nombre: 'HTML', nivel: 85, etiqueta: 'Sólido' },
+    { id: 'css', nombre: 'CSS', nivel: 50, etiqueta: 'Intermedio' },
+    { id: 'js', nombre: 'JavaScript', nivel: 70, etiqueta: 'Avanzado' },
+    { id: 'py', nombre: 'Python', nivel: 50, etiqueta: 'Intermedio' }
 ]
 
 export const proyectos = [
     {
-        id: '', titulo: '', descripcion: '', tecnologias: [], anio: ''
+        id: 'tienda', titulo: 'Tienda online', descripcion: 'Tienda online de venta de ropa', tecnologias: ['Vue', 'Tailwind'], anio: '2025'
     },
 
     {
-        id: '', titulo: '', descripcion: '', tecnologias: [], anio: ''
+        id: 'registro', titulo: 'Registro Vehicular', descripcion: 'Registro de mantenimiento de vehiculos', tecnologias: ['HTML', 'CSS', 'Express', 'MongoDB', 'Docker'], anio: '2026'
     },
 
     {
-        id: '', titulo: '', descripcion: '', tecnologias: [], anio: ''
+        id: 'tareas', titulo: 'App Tareas', descripcion: 'App para anotar tareas, y marcarlas como hechas, en proceso o terminadas', tecnologias: ['HTML', 'CSS', 'JavaScript'], anio: '2020'
     }
 ]
 
 export const contacto = {
-    correo: '',
-    github: '',
-    linkedin: ''
+    correo: 'vllsalex@gmail.com',
+    github: 'https://github.com/VllsAlex'
 }
